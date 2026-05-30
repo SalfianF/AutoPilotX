@@ -1,0 +1,32 @@
+# AutoPilotX Default Configuration
+gpu:
+  device_ids: [0]
+  memory_fraction: 0.9
+  enable_mixed_precision: true
+  backend: auto  # auto, rocm, cuda
+
+inference:
+  max_batch_size: 32
+  max_sequence_length: 2048
+  timeout_seconds: 30.0
+  num_workers: 4
+  enable_caching: true
+  cache_ttl: 300
+
+scaling:
+  min_replicas: 1
+  max_replicas: 8
+  scale_up_threshold: 0.8
+  scale_down_threshold: 0.3
+  cooldown_seconds: 60
+
+monitoring:
+  enable_prometheus: true
+  prometheus_port: 9090
+  health_check_interval: 10
+  alert_webhook: null
+
+model_path: ./models
+log_level: INFO
+api_host: 0.0.0.0
+api_port: 8000

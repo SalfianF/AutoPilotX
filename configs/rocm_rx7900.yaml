@@ -1,0 +1,14 @@
+# Optimized for AMD Radeon RX 7900 XTX
+gpu:
+  device_ids: [0]
+  memory_fraction: 0.85
+  enable_mixed_precision: true
+  backend: rocm
+
+inference:
+  max_batch_size: 16
+  max_sequence_length: 2048
+  timeout_seconds: 30.0
+  num_workers: 2
+  enable_caching: true
+  cache_ttl: 300
